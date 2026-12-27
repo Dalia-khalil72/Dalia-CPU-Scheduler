@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU Scheduling</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+  <header class="logo"><span aria-hidden="true">DK</span>Dalia Husam Mahmoud Khalil</header>
+  <main>
+    <h1>CPU Scheduling</h1>
+
+    <nav id="tabs" aria-label="Algorithm">
+      <button data-algorithm="fcfs">First Come First Served</button>
+      <button data-algorithm="sjf">Shortest Job First</button>
+      <button data-algorithm="rr">Round Robin</button>
+      <button data-algorithm="priority">Priority Scheduling</button>
+    </nav>
+
+    <p id="rule"></p>
+
+    <section class="stage" aria-label="Simulation">
+      <div class="controls">
+        <button id="play" class="primary">Play</button>
+        <button id="step">Next step</button>
+        <button id="restart">Restart</button>
+        <label>Speed
+          <select id="speed">
+            <option value="1">Slow</option>
+            <option value="2" selected>Normal</option>
+            <option value="5">Fast</option>
+          </select>
+        </label>
+        <output id="clock">Time 0</output>
+      </div>
+
+      <div class="zones">
+        <div class="zone"><h2>Ready queue</h2><div id="queue" class="tiles"></div></div>
+        <div class="zone cpu"><h2>CPU</h2><div id="cpu" class="tiles"></div></div>
+        <div class="zone"><h2>Finished</h2><div id="finished" class="tiles"></div></div>
+      </div>
+      <div id="offstage" hidden></div>
+
+      <p id="message" aria-live="polite"></p>
+
+      <h2>Gantt chart</h2>
+      <div id="gantt"></div>
+      <div id="ruler" aria-hidden="true"></div>
+    </section>
+
+    <section aria-label="Processes">
+      <div class="table-head">
+        <h2>Processes</h2>
+        <label id="quantum-field">Quantum <input id="quantum" type="number" min="1" max="50" step="1" value="3"></label>
+        <button id="add">Add process</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Process</th><th>Arrival</th><th>Burst</th><th class="priority-col">Priority</th><th>Finish</th><th>Turnaround</th><th>Waiting</th><th></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+          <tfoot>
+            <tr><th>Average</th><td></td><td></td><td class="priority-col"></td><td></td><td id="avg-turnaround"></td><td id="avg-waiting"></td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="formula">Turnaround = finish − arrival. Waiting = turnaround − burst.</p>
+    </section>
+  </main>
+
+  <script src="algorithms/fcfs.js"></script>
+  <script src="algorithms/sjf.js"></script>
+  <script src="algorithms/round-robin.js"></script>
+  <script src="algorithms/priority.js"></script>
+
+  <script src="ui/animation.js"></script>
+  <script src="ui/page.js"></script>
+</body>
+</html>
